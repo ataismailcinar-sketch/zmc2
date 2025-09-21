@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZMC-Change - Professional Crypto Trading Platform</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="zmc-crypto.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">ZMC-Change</div>
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#prices" class="nav-link">Prices</a></li>
+        <li><a href="#charts" class="nav-link">Charts</a></li>
+        <li><a href="#graph-maker" class="nav-link">Graph Maker</a></li>
+        <li><a href="#news" class="nav-link">News</a></li>
+        <li><a href="#prediction" class="nav-link">AI Prediction</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="section">
+      <div class="container">
+        <h1 class="hero-title">The Future of Crypto Trading</h1>
+        <p class="hero-subtitle">Advanced analytics, real-time data, and AI-powered predictions for professional traders</p>
+        <a href="#prices" class="cta-button">Start Trading</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">About ZMC-Change</h2>
+          <p class="section-subtitle">We're revolutionizing cryptocurrency trading with cutting-edge technology and professional-grade tools</p>
+        </div>
+        
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-icon">⚡</div>
+            <h3>Lightning Fast</h3>
+            <p>Real-time price updates and lightning-fast execution ensure you never miss a trading opportunity in volatile markets.</p>
+          </div>
+          
+          <div class="about-card">
+            <div class="about-icon">🛡️</div>
+            <h3>Secure & Reliable</h3>
+            <p>Bank-grade security protocols and 99.9% uptime guarantee keep your investments safe and accessible 24/7.</p>
+          </div>
+          
+          <div class="about-card">
+            <div class="about-icon">📊</div>
+            <h3>Advanced Analytics</h3>
+            <p>Professional charting tools, technical indicators, and custom graph builders for in-depth market analysis.</p>
+          </div>
+          
+          <div class="about-card">
+            <div class="about-icon">🤖</div>
+            <h3>AI-Powered Insights</h3>
+            <p>Machine learning algorithms analyze market patterns and provide intelligent predictions for informed decision-making.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Prices Section -->
+    <section id="prices" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Live Cryptocurrency Prices</h2>
+          <p class="section-subtitle">Real-time market data updated every 5 seconds</p>
+        </div>
+
+        <div class="price-grid">
+          <div class="coin-card btc">
+            <div class="coin-header">
+              <div class="coin-icon">₿</div>
+              <div>
+                <div class="coin-name">Bitcoin</div>
+                <div class="coin-symbol">BTC</div>
+              </div>
+            </div>
+            <div class="coin-price" id="BTC">
+              <div class="price-loading"></div>
+            </div>
+            <div class="price-change positive" id="BTC-change">+2.34%</div>
+          </div>
+
+          <div class="coin-card eth">
+            <div class="coin-header">
+              <div class="coin-icon">Ξ</div>
+              <div>
+                <div class="coin-name">Ethereum</div>
+                <div class="coin-symbol">ETH</div>
+              </div>
+            </div>
+            <div class="coin-price" id="ETH">
+              <div class="price-loading"></div>
+            </div>
+            <div class="price-change positive" id="ETH-change">+1.87%</div>
+          </div>
+
+          <div class="coin-card usdc">
+            <div class="coin-header">
+              <div class="coin-icon">$</div>
+              <div>
+                <div class="coin-name">USD Coin</div>
+                <div class="coin-symbol">USDC</div>
+              </div>
+            </div>
+            <div class="coin-price" id="USDC">
+              <div class="price-loading"></div>
+            </div>
+            <div class="price-change positive" id="USDC-change">+0.01%</div>
+          </div>
+
+          <div class="coin-card doge">
+            <div class="coin-header">
+              <div class="coin-icon">Ð</div>
+              <div>
+                <div class="coin-name">Dogecoin</div>
+                <div class="coin-symbol">DOGE</div>
+              </div>
+            </div>
+            <div class="coin-price" id="DOGE">
+              <div class="price-loading"></div>
+            </div>
+            <div class="price-change negative" id="DOGE-change">-0.52%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section id="charts" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Advanced Price Charts</h2>
+          <p class="section-subtitle">Interactive charts with professional trading tools</p>
+        </div>
+
+        <div class="chart-controls">
+          <div class="control-group">
+            <label for="crypto-select">Cryptocurrency</label>
+            <select id="crypto-select">
+              <option value="BTCUSDT">Bitcoin (BTC)</option>
+              <option value="ETHUSDT">Ethereum (ETH)</option>
+              <option value="USDCUSDT">USD Coin (USDC)</option>
+              <option value="DOGEUSDT">Dogecoin (DOGE)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="interval-select">Time Interval</label>
+            <select id="interval-select">
+              <option value="1h">Hourly</option>
+              <option value="1d">Daily</option>
+              <option value="1w">Weekly</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>&nbsp;</label>
+            <button class="chart-button" id="update-chart">
+              <span id="btn-text">Update Chart</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="cryptoChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Graph Maker Section -->
+    <section id="graph-maker" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Custom Graph Maker</h2>
+          <p class="section-subtitle">Create custom charts with daily, weekly, and monthly data analysis</p>
+        </div>
+
+        <div class="graph-maker-controls">
+          <h3 style="margin-bottom: 20px; color: var(--text-primary);">Chart Configuration</h3>
+          <div class="controls-grid">
+            <div class="control-group">
+              <label for="graph-crypto">Select Cryptocurrency</label>
+              <select id="graph-crypto">
+                <option value="BTCUSDT">Bitcoin (BTC)</option>
+                <option value="ETHUSDT">Ethereum (ETH)</option>
+                <option value="USDCUSDT">USD Coin (USDC)</option>
+                <option value="DOGEUSDT">Dogecoin (DOGE)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="graph-timeframe">Timeframe</label>
+              <select id="graph-timeframe">
+                <option value="1d">Daily Analysis</option>
+                <option value="1w">Weekly Overview</option>
+                <option value="1M">Monthly Trends</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="graph-type">Chart Type</label>
+              <select id="graph-type">
+                <option value="line">Line Chart</option>
+                <option value="bar">Bar Chart</option>
+                <option value="candlestick">Candlestick</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label>&nbsp;</label>
+              <button class="chart-button" id="generate-graph">
+                <span id="graph-btn-text">Generate Graph</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="customGraph"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ News Section -->
+    <section id="news" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Latest Crypto News</h2>
+          <p class="section-subtitle">Stay updated with the latest market trends & announcements</p>
+        </div>
+
+        <!-- 🔘 News Tabs -->
+        <div class="news-tabs">
+          <button class="tab-button active" data-tab="all">All</button>
+          <button class="tab-button" data-tab="coingecko">CoinGecko</button>
+          <button class="tab-button" data-tab="binance">Binance</button>
+          <button class="tab-button" data-tab="twitter">Twitter</button>
+        </div>
+
+        <!-- 🔄 News Grid -->
+        <div id="news-grid" class="news-grid">
+          <div class="loading-indicator"></div> Loading latest news...
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="news-loading" style="display:none; text-align:center; margin-top:20px;">
+          <div class="loading-indicator"></div> Fetching latest news...
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Prediction Section -->
+    <section id="prediction" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">AI-Powered Price Prediction</h2>
+          <p class="section-subtitle">Advanced machine learning algorithms for market forecasting</p>
+        </div>
+
+        <div class="prediction-card">
+          <div class="coming-soon">Soon</div>
+          <p class="prediction-subtitle">Our AI prediction engine is currently in development. Stay tuned for revolutionary market insights powered by cutting-edge machine learning technology.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="zmc-crypto.js"></script>
+</body>
+</html>
